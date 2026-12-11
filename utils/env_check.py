@@ -703,7 +703,7 @@ def _ensure_fernet_salt(env_path: str) -> None:
 
     # Locate any existing FERNET_SALT line (anywhere in the file).
     fernet_line_pat = re.compile(
-        r"^[ \t]*FERNET_SALT[ \t]*=[ \t]*'?([^'\r\n]*)'?[ \t]*(?=\r?\n|\Z)",
+        r"^[ \t]*FERNET_SALT[ \t]*=[ \t]*['\"]?([^'\"\r\n]*)['\"]?[ \t]*(?=\r?\n|\Z)",
         re.MULTILINE,
     )
     fernet_m = fernet_line_pat.search(content)
